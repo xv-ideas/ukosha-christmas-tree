@@ -332,6 +332,7 @@ function makeSlots(){
  TREE_POINTS.forEach(([x,y],i)=>{if(used.has(i))return;const el=document.createElement('button');el.type='button';el.className='slot';el.dataset.slot=i;el.setAttribute('aria-label','Выбрать свободную веточку');el.style.left=x+'%';el.style.top=y+'%';el.textContent='+';if(selectedSlot===i)el.classList.add('selected');overlay.appendChild(el)});
 }
 function selectSlot(i){if(occupiedTreeSlots.has(i))return;selectedSlot=i;$$('#treeOverlay .slot').forEach(x=>x.classList.toggle('selected',Number(x.dataset.slot)===i));$('#selectedLabel').textContent='Твоя игрушка будет №'+(ornaments.length+1)+' на ёлке';$('#confirmPlace').disabled=false;sayFox('choosing')}
+$('#treeOverlay').addEventListener('click',e=>{const slot=e.target.closest('.slot');if(!slot)return;selectSlot(Number(slot.dataset.slot))});
 $('#toTree').onclick=()=>{close('#workshop');selectedSlot=null;$('#selectedLabel').textContent='Сначала выбери свободную веточку';$('#confirmPlace').disabled=true;open('#placement');document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('choosing')};
 $('#confirmPlace').onclick=async()=>{
  if(selectedSlot===null){toast('Сначала выбери свободную веточку.');return}
