@@ -18,7 +18,7 @@ main{width:min(1240px,94vw);margin:auto;position:relative;z-index:1}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}.hero h1{font-family:Comfortaa,sans-serif;font-size:clamp(34px,4.4vw,62px);line-height:1.13;margin:16px 0;color:#fff}.hero h1 span{color:var(--gold)}.lead{color:#c0d0e7;line-height:1.75;max-width:480px;font-size:16px}
 .steps{display:grid;gap:12px;margin:26px 0 28px}.step{display:flex;align-items:center;gap:13px;color:#dce8f8;font-size:14px}.step b{width:28px;height:28px;border:1px solid #b99b62;border-radius:50%;display:grid;place-items:center;color:#f1d08b;font-size:12px}
 .btn{border:0;border-radius:999px;padding:15px 23px;font:700 14px Manrope;cursor:pointer;transition:.2s}.btn.primary{background:linear-gradient(135deg,#f6d995,#c9974e);color:#17243c;box-shadow:0 8px 26px #d9aa5a33}.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.ghost{background:transparent;color:#e3edff;border:1px solid #a9bddb55}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.scene{height:660px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.scene{height:660px;position:relative;display:flex;align-items:center;justify-content:center;isolation:auto}
 .scene:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,#28558a66,transparent 70%);z-index:-1}
 .tree-wrap{position:relative;width:min(430px,88%);height:auto;aspect-ratio:2/3;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 18px 24px #0007)}
 .tree{position:absolute;inset:0;transform-origin:50% 58%;transition:transform .35s ease}
@@ -34,15 +34,15 @@ main{width:min(1240px,94vw);margin:auto;position:relative;z-index:1}
 @keyframes slotPulse{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.35)}}
 @keyframes ornamentAppear{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 .tree-foot{display:none}
-.fox{position:absolute;bottom:2px;left:-18px;width:180px;height:210px;cursor:pointer;z-index:8;transition:transform .25s;filter:drop-shadow(0 8px 9px #0007)}.fox:hover{transform:translateY(-5px) rotate(-2deg)}.fox .sprite{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:none}.fox .sprite.on{display:block}.fox-bubble{position:absolute;bottom:180px;left:-18px;max-width:240px;background:#f5f0e5;color:#23324a;padding:12px 15px;border-radius:16px 16px 16px 4px;font-size:12px;line-height:1.5;box-shadow:0 8px 25px #0004;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}.fox-bubble.on{opacity:1;transform:none}
+.fox{position:absolute;bottom:2px;left:-18px;width:180px;height:210px;cursor:pointer;z-index:28;transition:transform .25s;filter:drop-shadow(0 8px 9px #0007)}.fox:hover{transform:translateY(-5px) rotate(-2deg)}.fox .sprite{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:contain;object-position:bottom;display:none}.fox .sprite.on{display:block}.fox-bubble{position:absolute;z-index:29;bottom:180px;left:-18px;max-width:240px;background:#f5f0e5;color:#23324a;padding:12px 15px;border-radius:16px 16px 16px 4px;font-size:12px;line-height:1.5;box-shadow:0 8px 25px #0004;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}.fox-bubble.on{opacity:1;transform:none}
 .section{margin:38px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.section h2{font:700 clamp(25px,3vw,36px) Comfortaa;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 20px 55px #0002;backdrop-filter:blur(16px)}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.participant-list{display:flex;gap:10px;flex-wrap:wrap;min-height:48px;align-items:center}.participant{border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;padding:9px 13px;font-size:12px;color:#e4edfa}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
 .gallery-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:14px;min-width:0;cursor:pointer;transition:background .18s,border-color .18s}.gallery-item:hover{background:#ffffff16;border-color:#e9c47788}
 .gallery-thumb{width:42px;height:42px;flex:0 0 42px;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 30% 25%,#fff9 0 5%,var(--ball-color) 25%,#07152f 100%);box-shadow:inset -5px -5px 8px #0008,0 2px 8px #0007}
 .gallery-thumb img{width:100%;height:100%;object-fit:cover}.gallery-thumb img.legacy-orientation{transform:rotate(180deg)}
-.gallery-name{font-size:14px;overflow-wrap:anywhere;color:#e8effb;font-weight:650}
-.detail-ball{width:min( min(64vw, 320px), 320px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:12px auto 24px;position:relative;background:radial-gradient(circle at 30% 24%,#fff9 0 5%,var(--ball-color) 25%,#07152f 100%);box-shadow:inset -22px -20px 34px #0009,inset 10px 8px 18px #ffffff30,0 18px 38px #0009;border:1px solid #ffffff35}.detail-ball img{width:100%;height:100%;object-fit:cover}.detail-ball img.legacy-orientation{transform:rotate(180deg)}.gallery-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.empty{color:#a9bddb;font-size:14px}.quote{text-align:center;color:#e8d5a9;font-family:Comfortaa;font-size:clamp(16px,2vw,21px);padding:26px 12px}
+.gallery-name small{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.04em}.participant-number{position:absolute;right:-2px;bottom:-2px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#f4d28a;color:#172844;font:700 9px/16px Arial;text-align:center;box-shadow:0 1px 5px #0008}.ornament-ball{position:relative}.gallery-name{font-size:14px;overflow-wrap:anywhere;color:#e8effb;font-weight:650}
+.detail-ball{width:min( min(64vw, 320px), 320px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:12px auto 24px;position:relative;background:radial-gradient(circle at 30% 24%,#fff9 0 5%,var(--ball-color) 25%,#07152f 100%);box-shadow:inset -22px -20px 34px #0009,inset 10px 8px 18px #ffffff30,0 18px 38px #0009;border:1px solid #ffffff35}.detail-ball img{width:100%;height:100%;object-fit:cover}.detail-ball canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.detail-ball canvas:active{cursor:grabbing}.detail-ball img.legacy-orientation{transform:rotate(180deg)}.gallery-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.empty{color:#a9bddb;font-size:14px}.quote{text-align:center;color:#e8d5a9;font-family:Comfortaa;font-size:clamp(16px,2vw,21px);padding:26px 12px}
 .count{font-size:42px;color:var(--gold);font-weight:800}.count-label{font-size:12px;color:#a9bddb;text-transform:uppercase;letter-spacing:.13em}
 .formline{display:flex;gap:10px;max-width:520px;margin-top:18px}.formline input{flex:1;min-width:0;background:#07152f99;border:1px solid #8da7ca55;color:#fff;border-radius:999px;padding:14px 18px;font:14px Manrope;outline:none}.formline input:focus{border-color:var(--gold)}.formline input::placeholder{color:#8299b9}
 footer{text-align:center;color:#8196b5;padding:20px 0 42px;font-size:12px}
@@ -72,29 +72,6 @@ input[type=range]{width:100%;accent-color:#e7bd72}.brushes .choice{padding:8px 1
 @keyframes bulbPulse{0%,100%{opacity:.72;transform:scale(.82)}50%{opacity:1;transform:scale(1.22)}}
 @keyframes glint{0%,100%{opacity:.28;transform:scale(.72) rotate(0)}50%{opacity:1;transform:scale(1.18) rotate(18deg)}}
 
-
-/* --- fixes v2 --- */
-html,body{overflow-x:clip;max-width:100%}
-.scene{overflow-x:clip}
-.scene:before{width:min(480px,100vw);height:min(480px,100vw)}
-.hero>*{min-width:0}
-.color-pad{height:200px;background:linear-gradient(to top,#000,#0000),linear-gradient(to right,#fff,hsl(var(--hue,42) 100% 50%))}
-.color-pad:after{width:26px;height:26px;border:3px solid #fff;background:var(--cur,#fff);box-shadow:0 0 0 2px #07152f,0 3px 12px #000}
-.color-preview{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.cp-ball{flex:0 0 78px;width:78px;height:78px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 24%,#fffc 0 6%,var(--ballc,#bd344b) 27%,color-mix(in srgb,var(--ballc,#bd344b),#000 40%) 88%);box-shadow:inset -6px -7px 12px #0007,0 6px 14px #0008;border:1px solid #ffffff40}
-.cp-ball i{position:absolute;left:14%;right:14%;top:44%;height:12px;border-radius:8px;background:var(--brushc,#f4d28a);transform:rotate(-20deg);box-shadow:0 1px 3px #0005}
-.cp-chips{display:grid;gap:6px;flex:1;min-width:0}
-.cp-chip{display:flex;gap:9px;align-items:center;background:#ffffff0b;border:1px solid #ffffff22;border-radius:12px;padding:6px 10px;color:#dbe8fa;cursor:pointer;font:12px Manrope;text-align:left}
-.cp-chip.active{border-color:var(--gold);background:#d9b36b22;box-shadow:0 0 0 1px var(--gold)}
-.cp-chip .sw{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c)}
-.cp-chip b{display:block;font-size:12px}.cp-chip em{font:11px monospace;font-style:normal;color:#f7d99d}
-.cp-now{font-size:12px;color:#cfe0f7;margin:0 0 8px}.cp-now b{color:var(--gold)}
-.hue-range{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:9px;margin:12px 0 8px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);border:1px solid #ffffff66;touch-action:none}
-.hue-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #07152f;box-shadow:0 0 0 2px #fff,0 2px 8px #000}
-.hue-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #07152f;box-shadow:0 0 0 2px #fff}
-.cp-presets{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 6px}.cp-presets button{width:28px;height:28px;border-radius:50%;border:2px solid #ffffffaa;background:var(--c);cursor:pointer;padding:0}
-.ball-rot{position:absolute;right:10px;bottom:8px;display:flex;gap:6px;z-index:5}.ball-rot button{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff44;background:#ffffff18;color:#fff;font-size:20px;cursor:pointer}
-@media(max-width:800px){.color-pad{height:220px}}
 </style>
 </head>
 <body>
@@ -148,7 +125,7 @@ html,body{overflow-x:clip;max-width:100%}
 <section class="section">
  <div class="panel grid-two" style="align-items:center">
   <div><div class="eyebrow">Твоя игрушка</div><h2 style="margin-top:12px">Оставь свой след на нашей ёлке</h2><p class="sub">Придумай подпись и переходи в мастерскую — Укоша уже приготовил краски.</p><div class="formline"><input id="nameInput" maxlength="24" placeholder="Как тебя подписать?"><button class="btn primary" id="drawBtn">Нарисовать игрушку →</button></div></div>
-  <div><p style="color:#e5d6b3;font-size:14px;line-height:1.7">✦ После публикации игрушку нельзя переместить, изменить или удалить через сайт. Перед подтверждением проверь рисунок и выбранное место.</p><p class="notice">В этом демонстрационном варианте список игрушек сохраняется в браузере на этом устройстве. Для общей онлайн-ёлки с единым списком участников потребуется подключить серверное хранилище.</p></div>
+  <div><p style="color:#e5d6b3;font-size:14px;line-height:1.7">✦ После публикации игрушку нельзя переместить, изменить или удалить через сайт. Перед подтверждением проверь рисунок и выбранное место.</p></div>
  </div>
 </section>
 <section class="section" id="treeSection">
@@ -161,21 +138,15 @@ html,body{overflow-x:clip;max-width:100%}
  <div class="modal-card">
   <div class="modal-head"><div><div class="eyebrow">Мастерская Укоши</div><h2>Создай свою игрушку</h2></div><button class="close" data-close="workshop">×</button></div>
   <div class="work-grid">
-   <div class="ball-stage"><div class="ball" id="ball"><div class="cap"></div><canvas id="ballView" width="600" height="600"></canvas></div><div class="ball-hint">Рисуй на шаре · повернуть: кнопки ↺ ↻ или Shift + потяни</div><div class="ball-rot"><button type="button" id="rotL" aria-label="Повернуть влево">↺</button><button type="button" id="rotR" aria-label="Повернуть вправо">↻</button></div></div>
+   <div class="ball-stage"><div class="ball" id="ball"><div class="cap"></div><canvas id="ballView" width="600" height="600"></canvas></div><div class="ball-hint">Лицевая сторона — вид спереди · Shift + потяни, чтобы повернуть шар</div></div>
    <div class="controls">
     <div><div class="control-label">1. Выбери материал</div><div class="choice-row" id="materials"><button class="choice active" data-material="classic">Стандарт</button><button class="choice" data-material="glass">Стекло</button><button class="choice" data-material="velvet">Бархат</button><button class="choice" data-material="metal">Металлик</button></div></div>
     <div><div class="control-label">2. Кисть</div><div class="choice-row brushes" id="brushes"><button class="choice active" data-brush="round">Круглая</button><button class="choice" data-brush="soft">Мягкая</button><button class="choice" data-brush="line">Линия</button><button class="choice" data-brush="spark">Блёстки</button><button class="choice" data-brush="eraser">Ластик</button></div></div>
-    <div class="color-picker-wrap"><div class="control-label">3. Цвет</div>
-<div class="color-preview" id="colorPreview"><div class="cp-ball" title="Так будет выглядеть шар с мазком кисти"><i></i></div><div class="cp-chips"><button type="button" class="cp-chip active" data-color-target="brush"><span class="sw" style="--c:var(--brushc)"></span><span><b>Кисть</b><em id="hexBrush"></em></span></button><button type="button" class="cp-chip" data-color-target="ball"><span class="sw" style="--c:var(--ballc)"></span><span><b>Шар</b><em id="hexBall"></em></span></button></div></div>
-<div class="cp-now">Сейчас выбираешь цвет <b id="targetName">кисти</b>. Нажми «Кисть» или «Шар», чтобы переключить.</div>
-<div id="colorPad" class="color-pad" role="application" aria-label="Насыщенность и яркость"></div>
-<input id="hueRange" class="hue-range" type="range" min="0" max="360" value="42" aria-label="Оттенок">
-<div class="cp-presets" id="presets"></div>
-<div class="color-tools"><span id="colorValue">#F4D28A</span><span class="color-tip">Квадрат: вправо — ярче, вверх — светлее. Ползунок — оттенок.</span></div></div>
+    <div class="color-picker-wrap"><div class="control-label">3. Свободный выбор цвета</div><div class="color-target"><button type="button" class="choice active" data-color-target="brush">Цвет кисти</button><button type="button" class="choice" data-color-target="ball">Цвет шара</button></div><div id="colorPad" class="color-pad" role="application" aria-label="Свободный выбор оттенка и яркости"></div><div class="color-tools"><span id="colorValue">#F4D28A</span><span class="color-tip">По горизонтали — оттенок · по вертикали — светлота</span></div></div>
     <div><div class="control-label">Толщина кисти</div><input id="brushSize" type="range" min="3" max="48" value="15"></div>
     <div><div class="control-label">Прозрачность</div><input id="opacity" type="range" min="10" max="100" value="100"></div>
     <div class="toolbar"><button class="btn ghost" id="undo">↶ Отменить</button><button class="btn ghost" id="clearArt">Очистить</button></div>
-    <p class="notice">Рисуй прямо на шаре. Можно вращать его мышью или пальцем — рисунок остаётся на поверхности.</p>
+    <p class="notice">Сначала видна лицевая сторона — именно она будет обращена к зрителю на ёлке. Удерживай Shift и тяни шар, чтобы рисовать на других сторонах.</p>
     <button class="btn primary" id="toTree">Готово, выбрать место →</button>
    </div>
   </div>
@@ -183,9 +154,9 @@ html,body{overflow-x:clip;max-width:100%}
 </div>
 <div class="modal" id="placement">
  <div class="modal-card" style="max-width:620px">
-  <div class="modal-head"><div><div class="eyebrow">Почти готово!</div><h2>Выбери веточку для игрушки</h2></div><button class="close" data-close="placement">×</button></div>
-  <p class="sub" style="line-height:1.7;margin-bottom:16px">Нажми на любое свободное мерцающее место на ёлке, чтобы разместить свою игрушку.</p>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px"><span class="sub" id="selectedLabel">Место не выбрано</span><button class="btn primary" id="confirmPlace" disabled>Подтвердить размещение</button></div>
+  <div class="modal-head"><div><div class="eyebrow">Почти готово!</div><h2>Твоя игрушка готова!</h2></div><button class="close" data-close="placement">×</button></div>
+  <p class="sub" style="line-height:1.7;margin-bottom:16px">После подтверждения ты попадёшь в общий список участников, а игрушка автоматически появится на свободной веточке.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px"><span class="sub" id="selectedLabel">Номер участника будет присвоен автоматически</span><button class="btn primary" id="confirmPlace">Подтвердить размещение</button></div>
   <p class="notice" style="margin-top:16px">Важно: после публикации игрушку нельзя переместить, изменить или удалить через сайт.</p>
  </div>
 </div>
@@ -200,7 +171,7 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="modal" id="ornamentDetail">
  <div class="modal-card" style="max-width:480px;text-align:center">
   <div class="modal-head"><div class="eyebrow">Игрушка участника</div><button class="close" data-close="ornamentDetail" aria-label="Закрыть">×</button></div>
-  <div id="detailBall" class="detail-ball"></div>
+  <div id="detailBall" class="detail-ball"><canvas id="detailCanvas" width="320" height="320"></canvas></div><p class="sub" style="margin:-10px 0 18px">Потяни игрушку мышью или пальцем, чтобы рассмотреть со всех сторон.</p>
   <h2 id="detailName" style="font:700 24px Comfortaa;margin:0 0 8px"></h2>
  </div>
 </div>
@@ -235,12 +206,12 @@ let ornaments=[];
 let userName='',selectedSlot=null,material='classic',brush='round',color='#f4d28a',rotation=0,drawing=false,lastPoint=null,history=[];
 async function loadSharedOrnaments(){
   const {data,error}=await supabaseClient.from('ornaments')
-    .select('id,room_id,participant_name,slot_id,image_data,material,color,created_at')
-    .eq('room_id','main-tree').order('created_at',{ascending:true});
+    .select('id,room_id,participant_name,slot_id,image_data,texture_data,material,color,created_at')
+    .eq('room_id','main-tree').order('created_at',{ascending:true}).order('id',{ascending:true});
   if(error){console.error('Supabase load error:',error);toast('Не удалось загрузить общую ёлку. Обнови страницу чуть позже.');return}
-  ornaments=(data||[]).map(row=>({
-    id:String(row.id),name:row.participant_name,slot:Number(row.slot_id),
-    image:row.image_data,material:row.material||'classic',color:row.color||'#bd344b',
+  ornaments=(data||[]).map((row,index)=>({
+    id:String(row.id),name:row.participant_name,slot:0,participantNo:index+1,
+    image:row.image_data,texture:row.texture_data||null,material:row.material||'classic',color:row.color||'#bd344b',
     created:Date.parse(row.created_at)||Date.now(),surfaceImage:true
   }));
   updateUI();
@@ -279,29 +250,20 @@ function setActive(container,attr,val){$$(container+' .choice').forEach(b=>b.cla
 let brushColor='#f4d28a',ballColor='#bd344b',colorTarget='brush';
 function hsvToHex(h,s,v){const f=(n,k=(n+h/60)%6)=>v-v*s*Math.max(Math.min(k,4-k,1),0);return '#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
 function hexToHsv(hex){const n=parseInt(hex.slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255,max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0;if(d){if(max===r)h=60*(((g-b)/d)%6);else if(max===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4)}if(h<0)h+=360;return [h,max?d/max:0,max]}
-const colorPad=$('#colorPad'),hueRange=$('#hueRange');let hs={h:42,s:.45,v:.96};
-function syncColor(hex,fromHsv){if(!/^#[0-9a-f]{6}$/i.test(hex))return;color=hex.toLowerCase();if(colorTarget==='brush')brushColor=color;else ballColor=color;
- if(!fromHsv){const [h0,s0,v0]=hexToHsv(color);hs={h:(s0>.03&&v0>.03)?h0:hs.h,s:s0,v:v0}}
- $('#colorValue').textContent=color.toUpperCase();const st=colorPad.style;st.setProperty('--picker-x',(hs.s*100)+'%');st.setProperty('--picker-y',((1-hs.v)*100)+'%');st.setProperty('--hue',hs.h);st.setProperty('--cur',color);hueRange.value=Math.round(hs.h);
- const pv=$('#colorPreview');pv.style.setProperty('--brushc',brushColor);pv.style.setProperty('--ballc',ballColor);$('#hexBrush').textContent=brushColor.toUpperCase();$('#hexBall').textContent=ballColor.toUpperCase();$('#targetName').textContent=colorTarget==='brush'?'кисти':'шара';renderBall()}
-function pickPad(e){const r=colorPad.getBoundingClientRect();hs.s=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));hs.v=1-Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));syncColor(hsvToHex(hs.h,hs.s,hs.v),true)}
-let colorDragging=false;colorPad.addEventListener('pointerdown',e=>{e.preventDefault();colorDragging=true;colorPad.setPointerCapture(e.pointerId);pickPad(e)});colorPad.addEventListener('pointermove',e=>{if(colorDragging){e.preventDefault();pickPad(e)}});['pointerup','pointercancel','lostpointercapture'].forEach(n=>colorPad.addEventListener(n,()=>{colorDragging=false}));
-hueRange.addEventListener('input',()=>{hs.h=Number(hueRange.value);syncColor(hsvToHex(hs.h,hs.s,hs.v),true)});
-$$('[data-color-target]').forEach(b=>b.addEventListener('click',()=>{colorTarget=b.dataset.colorTarget;$$('[data-color-target]').forEach(x=>x.classList.toggle('active',x===b));syncColor(colorTarget==='brush'?brushColor:ballColor)}));
-['#e5484d','#ff8a3d','#f6c744','#58c26f','#35b6d8','#3d6ee0','#8e5de0','#ec6aa5','#ffffff','#2b2f3a'].forEach(c=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.setAttribute('aria-label','Цвет '+c);b.onclick=()=>syncColor(c);$('#presets').appendChild(b)});
-syncColor(brushColor);
-function coords(e){const r=view.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width-.5)/.48,ny=((e.clientY-r.top)/r.height-.5)/.48;if(nx*nx+ny*ny>1)return null;const nz=Math.sqrt(1-nx*nx-ny*ny),lon=Math.atan2(nx,nz)/(Math.PI*2)+.5+(((rotation%360)+360)%360)/360,lat=.5+Math.asin(-ny)/Math.PI;return {x:((lon%1+1)%1)*600,y:lat*600}}
-function strokeSeg(a,b){const dx=b.x-a.x,L=(u,v)=>{actx.beginPath();actx.moveTo(u.x,u.y);actx.lineTo(v.x,v.y);actx.stroke()};if(Math.abs(dx)>300){const s=dx>0?-600:600;L(a,{x:b.x+s,y:b.y});L({x:a.x-s,y:a.y},b)}else L(a,b)}
-function draw(e){if(!drawing||brush==='line')return;const p=coords(e);if(!p){lastPoint=null;return}const from=lastPoint||p;actx.save();actx.globalAlpha=Number($('#opacity').value)/100;actx.lineWidth=Number($('#brushSize').value);actx.lineCap='round';actx.lineJoin='round';actx.strokeStyle=brushColor;actx.fillStyle=brushColor;actx.globalCompositeOperation=brush==='eraser'?'destination-out':'source-over';
+function syncColor(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;color=hex.toLowerCase();if(colorTarget==='brush')brushColor=color;else ballColor=color;$('#colorValue').textContent=color.toUpperCase();const [h,sv,v]=hexToHsv(color);$('#colorPad').style.setProperty('--picker-x',(h/360*100)+'%');$('#colorPad').style.setProperty('--picker-y',((1-v)*100)+'%');$('#colorPad').dataset.hsv=h+','+sv+','+v;renderBall()}
+function pickPad(e){const r=$('#colorPad').getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));let sat=y<.48?.08+(y/.48)*.92:1;let val=y<.48?1:y<.55?1-(y-.48)*.3:Math.max(.08,1-(y-.48)*1.75);syncColor(hsvToHex(x*360,sat,val))}
+let colorDragging=false;const colorPad=$('#colorPad');colorPad.addEventListener('pointerdown',e=>{e.preventDefault();colorDragging=true;colorPad.setPointerCapture(e.pointerId);pickPad(e)});colorPad.addEventListener('pointermove',e=>{if(colorDragging){e.preventDefault();pickPad(e)}});colorPad.addEventListener('pointerup',()=>{colorDragging=false});colorPad.addEventListener('pointercancel',()=>{colorDragging=false});colorPad.addEventListener('lostpointercapture',()=>{colorDragging=false});
+$$('[data-color-target]').forEach(b=>b.addEventListener('click',()=>{colorTarget=b.dataset.colorTarget;$$('[data-color-target]').forEach(x=>x.classList.toggle('active',x===b));syncColor(colorTarget==='brush'?brushColor:ballColor)}));syncColor(brushColor);
+function coords(e){const r=view.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width-.5)/.48,ny=((e.clientY-r.top)/r.height-.5)/.48;if(nx*nx+ny*ny>1)return {x:300,y:300};const nz=Math.sqrt(1-nx*nx-ny*ny),lon=Math.atan2(nx,nz)/(Math.PI*2)+.5+(((rotation%360)+360)%360)/360,lat=.5+Math.asin(-ny)/Math.PI;return {x:((lon%1+1)%1)*600,y:lat*600}}
+function draw(e){if(!drawing||brush==='line')return;const p=coords(e);actx.save();actx.globalAlpha=Number($('#opacity').value)/100;actx.lineWidth=Number($('#brushSize').value);actx.lineCap='round';actx.lineJoin='round';actx.strokeStyle=brushColor;actx.fillStyle=brushColor;actx.globalCompositeOperation=brush==='eraser'?'destination-out':'source-over';
  if(brush==='spark'){for(let i=0;i<11;i++){const a=Math.random()*Math.PI*2,d=Math.random()*Number($('#brushSize').value)*1.2,r=Math.random()*2.8+.7;actx.globalAlpha=(Number($('#opacity').value)/100)*(.45+Math.random()*.55);actx.beginPath();actx.arc(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,r,0,Math.PI*2);actx.fill()}}
- else if(brush==='soft'){const radius=Number($('#brushSize').value)*1.25;for(const ox of [0,-600,600]){const qx=p.x+ox;if(qx<-radius||qx>600+radius)continue;const g=actx.createRadialGradient(qx,p.y,0,qx,p.y,radius);g.addColorStop(0,brushColor);g.addColorStop(.35,brushColor+'99');g.addColorStop(1,brushColor+'00');actx.fillStyle=g;actx.beginPath();actx.arc(qx,p.y,radius,0,Math.PI*2);actx.fill()}}
- else{actx.lineWidth=Number($('#brushSize').value);strokeSeg(from,p)}
+ else if(brush==='soft'){const radius=Number($('#brushSize').value)*1.25,g=actx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);g.addColorStop(0,brushColor);g.addColorStop(.35,brushColor+'99');g.addColorStop(1,brushColor+'00');actx.fillStyle=g;actx.beginPath();actx.arc(p.x,p.y,radius,0,Math.PI*2);actx.fill()}
+ else{actx.lineWidth=Number($('#brushSize').value);actx.beginPath();actx.moveTo(lastPoint.x,lastPoint.y);actx.lineTo(p.x,p.y);actx.stroke()}
  actx.restore();lastPoint=p;renderBall()}
 let turning=false,turnX=0,lineStart={x:0,y:0};
-view.addEventListener('pointerdown',e=>{if(e.shiftKey){turning=true;turnX=e.clientX;view.setPointerCapture(e.pointerId);return}drawing=true;view.setPointerCapture(e.pointerId);snapshot();lastPoint=coords(e);lineStart=lastPoint;if(brush!=='line')draw(e);});
+view.addEventListener('pointerdown',e=>{if(e.shiftKey){turning=true;turnX=e.clientX;view.setPointerCapture(e.pointerId);return}drawing=true;view.setPointerCapture(e.pointerId);snapshot();lastPoint=coords(e);if(brush==='line')lineStart=lastPoint;});
 view.addEventListener('pointermove',e=>{if(turning){rotation+=(e.clientX-turnX)*.8;turnX=e.clientX;$('#ball').style.transform='none';renderBall();return}draw(e)});
-view.addEventListener('pointerup',e=>{if(drawing&&brush==='line'){const end=coords(e);if(end&&lineStart){actx.save();actx.globalAlpha=Number($('#opacity').value)/100;actx.strokeStyle=brushColor;actx.lineWidth=Number($('#brushSize').value);actx.lineCap='round';strokeSeg(lineStart,end);actx.restore();renderBall()}}drawing=false;turning=false;lastPoint=null});view.addEventListener('pointercancel',()=>{drawing=false;turning=false;lastPoint=null});
-$('#rotL').onclick=()=>{rotation-=30;renderBall()};$('#rotR').onclick=()=>{rotation+=30;renderBall()};
+view.addEventListener('pointerup',e=>{if(drawing&&brush==='line'){const end=coords(e);actx.save();actx.globalAlpha=Number($('#opacity').value)/100;actx.strokeStyle=brushColor;actx.lineWidth=Number($('#brushSize').value);actx.lineCap='round';actx.beginPath();actx.moveTo(lineStart.x,lineStart.y);actx.lineTo(end.x,end.y);actx.stroke();actx.restore();renderBall()}drawing=false;turning=false});view.addEventListener('pointercancel',()=>{drawing=false;turning=false});
 $$('#materials .choice').forEach(b=>b.addEventListener('click',()=>{material=b.dataset.material;setActive('#materials','material',material);renderBall()}));
 $$('#brushes .choice').forEach(b=>b.addEventListener('click',()=>{brush=b.dataset.brush;setActive('#brushes','brush',brush)}));
 $('#undo').onclick=()=>{const d=history.pop();if(d)actx.putImageData(d,0,0);renderBall()};
@@ -325,29 +287,34 @@ const LAST_MINE_KEY='ukosha_last_mine_v1';
 let mineId=localStorage.getItem(LAST_MINE_KEY)||'';
 function makeSlots(){
  const overlay=$('#treeOverlay');if(!overlay)return;overlay.innerHTML='';
- const used=new Set();let arranged=[];
- const mine=ornaments.find(o=>o.id===mineId);
- if(mine){if(!Number.isInteger(mine.slot)||mine.slot<0||mine.slot>=TREE_POINTS.length){mine.slot=Math.floor(Math.random()*TREE_POINTS.length)}arranged.push({item:mine,slot:mine.slot,mine:true});used.add(mine.slot)}
- const others=ornaments.filter(o=>o!==mine);
- const free=TREE_POINTS.map((_,i)=>i).filter(i=>!used.has(i));
- // Older/community ornaments are intentionally scattered across the branches on each visit.
- for(const item of others){if(!free.length)break;const pick=Math.floor(Math.random()*free.length);const slot=free.splice(pick,1)[0];used.add(slot);arranged.push({item,slot,mine:false})}
- occupiedTreeSlots=new Set(used);arranged.forEach(({item,slot,mine},idx)=>{const [x,y]=TREE_POINTS[slot];const el=document.createElement('span');el.className='slot occupied'+(mine?' mine':' community');el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--ball-color',item.color||'#bd344b');el.style.animationDelay=(mine?0:Math.min(idx*.12,1.2))+'s';el.title='Игрушка: '+item.name;const ball=document.createElement('span');ball.className='ornament-ball';if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Рисунок игрушки '+item.name;if(!item.surfaceImage)img.classList.add('legacy-orientation');ball.appendChild(img)}el.appendChild(ball);overlay.appendChild(el)});
- TREE_POINTS.forEach(([x,y],i)=>{if(used.has(i))return;const el=document.createElement('button');el.type='button';el.className='slot';el.dataset.slot=i;el.setAttribute('aria-label','Выбрать место '+(i+1));el.style.left=x+'%';el.style.top=y+'%';el.textContent='+';if(selectedSlot===i)el.classList.add('selected');overlay.appendChild(el)});
+ const arranged=ornaments.slice(-TREE_POINTS.length);
+ // Игрушки автоматически занимают разные веточки; номер участника не является номером ветки.
+ arranged.forEach((item,idx)=>{
+  const slot=(idx*5+2)%TREE_POINTS.length;
+  const [x,y]=TREE_POINTS[slot];
+  const el=document.createElement('span');el.className='slot occupied'+(item.id===mineId?' mine':' community');
+  el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--ball-color',item.color||'#bd344b');
+  el.style.animationDelay=Math.min(idx*.12,1.2)+'s';el.title='Участник №'+(item.participantNo||idx+1)+': '+item.name;
+  const ball=document.createElement('span');ball.className='ornament-ball';
+  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Игрушка участника №'+(item.participantNo||idx+1);if(!item.surfaceImage)img.classList.add('legacy-orientation');ball.appendChild(img)}
+  const number=document.createElement('small');number.className='participant-number';number.textContent=item.participantNo||idx+1;ball.appendChild(number);
+  el.appendChild(ball);overlay.appendChild(el);
+ });
+ occupiedTreeSlots=new Set();
 }
-document.addEventListener('tree-slot-selected',e=>selectSlot(e.detail));
-function selectSlot(i){if(occupiedTreeSlots.has(i)){return}selectedSlot=i;$$('#treeOverlay .slot').forEach(x=>x.classList.toggle('selected',Number(x.dataset.slot)===i));$('#selectedLabel').textContent='Выбрано место №'+(i+1);$('#confirmPlace').disabled=false;sayFox('choosing')}
-$('#toTree').onclick=()=>{close('#workshop');selectedSlot=null;$('#selectedLabel').textContent='Место не выбрано';$('#confirmPlace').disabled=true;open('#placement');document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('choosing')};
+function selectSlot(){selectedSlot=0;}
+$('#toTree').onclick=()=>{close('#workshop');selectedSlot=0;$('#selectedLabel').textContent='Твой номер участника: '+(ornaments.length+1);$('#confirmPlace').disabled=false;open('#placement');document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('choosing')};
 $('#confirmPlace').onclick=async()=>{
- if(selectedSlot===null)return;
+ if(selectedSlot===null)selectedSlot=0;
  if(occupiedTreeSlots.has(selectedSlot)){toast('Это место уже занято. Выбери другое.');return}
  const button=$('#confirmPlace');button.disabled=true;button.textContent='Сохраняем…';
  try{
   const data=view.toDataURL('image/jpeg',0.82);
+  const textureData=art.toDataURL('image/jpeg',0.84);
   const {data:row,error}=await supabaseClient.from('ornaments').insert({
     room_id:'main-tree',participant_name:userName,slot_id:selectedSlot,
     image_data:data,material,color:ballColor
-  }).select('id,room_id,participant_name,slot_id,image_data,material,color,created_at').single();
+  }).select('id,room_id,participant_name,slot_id,image_data,texture_data,material,color,created_at').single();
   if(error)throw error;
   mineId=String(row.id);localStorage.setItem(LAST_MINE_KEY,mineId);
   await loadSharedOrnaments();
@@ -361,9 +328,46 @@ $('#finish').onclick=()=>{close('#success');document.querySelector('.scene').scr
 function updateUI(){$('#count').textContent=ornaments.length;const recent=ornaments.slice(-8).reverse();$('#participants').innerHTML=recent.length?recent.map(o=>`<span class="participant">✦ ${escapeHtml(o.name)}</span>`).join(''):'<span class="empty">Пока никто не добавил игрушку. Будь первым!</span>';makeSlots()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let galleryItems=[];
-$('#allBtn').onclick=()=>{const g=$('#galleryGrid');galleryItems=ornaments.slice().sort((a,b)=>b.created-a.created);g.innerHTML=galleryItems.length?galleryItems.map((o,i)=>`<button type="button" class="gallery-item" data-gallery-index="${i}" style="text-align:left;color:inherit;font:inherit"><span class="gallery-thumb" style="--ball-color:${escapeHtml(o.color||'#bd344b')}">${o.image?`<img class="${o.surfaceImage?'':'legacy-orientation'}" src="${o.image}" alt="">`:''}</span><span class="gallery-name">${escapeHtml(o.name)}</span></button>`).join(''):'<span class="empty">Ёлка пока ждёт первую игрушку.</span>';open('#gallery')};
-$('#galleryGrid').addEventListener('click',e=>{const item=e.target.closest('[data-gallery-index]');if(!item)return;const o=galleryItems[Number(item.dataset.galleryIndex)];if(!o)return;$('#detailName').textContent=o.name||'Участник';$('#detailBall').style.setProperty('--ball-color',o.color||'#bd344b');$('#detailBall').innerHTML=o.image?`<img class="${o.surfaceImage?'':'legacy-orientation'}" src="${o.image}" alt="Игрушка участника">`:'';open('#ornamentDetail')});
-$('#tree').addEventListener('click',e=>{if(e.target.closest('.slot')&&!e.target.closest('.slot').classList.contains('occupied')){selectSlot(Number(e.target.closest('.slot').dataset.slot))}});
+$('#allBtn').onclick=()=>{const g=$('#galleryGrid');galleryItems=ornaments.slice().sort((a,b)=>b.created-a.created);g.innerHTML=galleryItems.length?galleryItems.map((o,i)=>`<button type="button" class="gallery-item" data-gallery-index="${i}" style="text-align:left;color:inherit;font:inherit"><span class="gallery-thumb" style="--ball-color:${escapeHtml(o.color||'#bd344b')}">${o.image?`<img class="${o.surfaceImage?'':'legacy-orientation'}" src="${o.image}" alt="">`:''}</span><span class="gallery-name"><small>Участник №${o.participantNo||i+1}</small><br>${escapeHtml(o.name)}</span></button>`).join(''):'<span class="empty">Ёлка пока ждёт первую игрушку.</span>';open('#gallery')};
+
+function paintTextureSphere(canvas,texture,colorValue,mat,angle){
+ const c=canvas.getContext('2d'),size=320,out=c.createImageData(size,size),d=out.data;
+ const source=document.createElement('canvas');source.width=600;source.height=600;
+ const sc=source.getContext('2d');sc.drawImage(texture,0,0,600,600);const pixels=sc.getImageData(0,0,600,600).data;
+ const hex=(colorValue||'#bd344b').replace('#','');const base=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)];
+ const rot=((angle%360)+360)%360/360;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const nx=(x+.5-size/2)/(size*.48),ny=(y+.5-size/2)/(size*.48),rr=nx*nx+ny*ny,k=(y*size+x)*4;
+  if(rr>1){d[k+3]=0;continue}
+  const nz=Math.sqrt(1-rr),lon=(Math.atan2(nx,nz)/(Math.PI*2)+.5+rot+1)%1,lat=.5+Math.asin(-ny)/Math.PI;
+  const sx=(lon*600)|0,sy=Math.max(0,Math.min(599,(lat*600)|0)),si=(sy*600+sx)*4,light=Math.max(.24,Math.min(1.22,.43+.57*nz+.10*(-nx)-.06*ny)),a=pixels[si+3]/255;
+  for(let ch=0;ch<3;ch++)d[k+ch]=Math.min(255,(base[ch]*light)*(1-a)+pixels[si+ch]*a);
+  const spec=Math.pow(Math.max(0,1-Math.hypot(nx+.34,ny+.38)*2.7),18)*.72;
+  d[k]=Math.min(255,d[k]+255*spec);d[k+1]=Math.min(255,d[k+1]+250*spec);d[k+2]=Math.min(255,d[k+2]+235*spec);d[k+3]=255;
+ }
+ c.clearRect(0,0,size,size);c.putImageData(out,0,0);
+ if(mat==='glass'){c.fillStyle='rgba(190,225,255,.10)';c.fillRect(0,0,size,size);c.strokeStyle='#ffffff88';c.lineWidth=3;c.beginPath();c.arc(size/2,size/2,size*.46,0,Math.PI*2);c.stroke()}
+ if(mat==='metal'){const g=c.createLinearGradient(20,0,300,300);g.addColorStop(0,'#fff9');g.addColorStop(.3,'#fff0');g.addColorStop(.7,'#fff7');g.addColorStop(1,'#07152f66');c.fillStyle=g;c.fillRect(0,0,size,size)}
+ if(mat==='velvet'){const g=c.createRadialGradient(110,90,10,160,160,220);g.addColorStop(0,'#ffffff22');g.addColorStop(.5,'#00000000');g.addColorStop(1,'#00000077');c.fillStyle=g;c.fillRect(0,0,size,size)}
+}
+let detailAngle=0,detailTexture=null,detailColor='#bd344b',detailMaterial='classic',detailDrag=false,detailX=0;
+function openOrnamentDetail(o){
+ $('#detailName').textContent=(o.participantNo?'Участник №'+o.participantNo+' · ':'')+(o.name||'Участник');
+ const canvas=$('#detailCanvas');detailAngle=0;detailColor=o.color||'#bd344b';detailMaterial=o.material||'classic';detailTexture=null;
+ if(o.texture){
+  const im=new Image();im.onload=()=>{detailTexture=im;paintTextureSphere(canvas,im,detailColor,detailMaterial,detailAngle)};im.src=o.texture;
+ }else if(o.image){
+  const im=new Image();im.onload=()=>{const c=canvas.getContext('2d');c.clearRect(0,0,320,320);c.drawImage(im,0,0,320,320)};im.src=o.image;
+ }else{canvas.getContext('2d').clearRect(0,0,320,320)}
+ open('#ornamentDetail');
+}
+const detailCanvas=$('#detailCanvas');
+detailCanvas.addEventListener('pointerdown',e=>{detailDrag=true;detailX=e.clientX;detailCanvas.setPointerCapture(e.pointerId)});
+detailCanvas.addEventListener('pointermove',e=>{if(!detailDrag||!detailTexture)return;detailAngle+=(e.clientX-detailX)*.7;detailX=e.clientX;paintTextureSphere(detailCanvas,detailTexture,detailColor,detailMaterial,detailAngle)});
+detailCanvas.addEventListener('pointerup',()=>detailDrag=false);
+detailCanvas.addEventListener('pointercancel',()=>detailDrag=false);
+$('#galleryGrid').addEventListener('click',e=>{const item=e.target.closest('[data-gallery-index]');if(!item)return;const o=galleryItems[Number(item.dataset.galleryIndex)];if(!o)return;$('#detailName').textContent=o.name||'Участник';$('#detailBall').style.setProperty('--ball-color',o.color||'#bd344b');openOrnamentDetail(o)});
+
 updateUI();renderBall();loadSharedOrnaments();setInterval(()=>{if(document.visibilityState==='visible')loadSharedOrnaments()},15000);
 </script>
 
