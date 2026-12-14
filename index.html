@@ -92,6 +92,7 @@ input[type=range]{width:100%;accent-color:#e7bd72}.brushes .choice{padding:8px 1
 .color-preview{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .color-pad{height:200px;background:linear-gradient(to top,#000,#0000),linear-gradient(to right,#fff,hsl(var(--hue,42) 100% 50%))}
 .color-pad:after{width:26px;height:26px;border:3px solid #fff;background:var(--cur,#fff);box-shadow:0 0 0 2px #07152f,0 3px 12px #000}
+.slot.leaving{opacity:0;transform:scale(.55);pointer-events:none;transition:opacity .6s ease,transform .6s ease}
 </style>
 </head>
 <body>
@@ -230,17 +231,32 @@ const SUPABASE_ANON_KEY='sb_publishable_raOTs136v0v3nSSIWmH10Q_WVkHM2S6';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let ornaments=[];
 let userName='',selectedSlot=null,material='classic',brush='round',color='#f4d28a',rotation=0,drawing=false,lastPoint=null,history=[];
-async function loadSharedOrnaments(){
-  const {data,error}=await supabaseClient.from('ornaments')
-    .select('id,room_id,participant_name,slot_id,image_data,texture_data,material,color,created_at')
-    .eq('room_id','main-tree').order('created_at',{ascending:true}).order('id',{ascending:true});
-  if(error){console.error('Supabase load error:',error);toast('Не удалось загрузить общую ёлку. Обнови страницу чуть позже.');return}
-  ornaments=(data||[]).map((row,index)=>({
+const textureCache=new Map();let loadSeq=0;const SLOT_N_=14;
+async function fetchPaged(cols){
+  const map=new Map();
+  for(let from=0;;from+=200){
+    const {data,error}=await supabaseClient.from('ornaments').select(cols)
+      .eq('room_id','main-tree').order('created_at',{ascending:true}).order('id',{ascending:true}).range(from,from+199);
+    if(error)throw error;
+    (data||[]).forEach(r=>map.set(String(r.id),r));
+    if(!data||data.length<200)break;
+  }
+  return [...map.values()];
+}
+const fetchAllRows=()=>fetchPaged('id,room_id,participant_name,slot_id,image_data,material,color,created_at');
+const fetchSlotRows=()=>fetchPaged('id,slot_id');
+function applyRows(rows){
+  ornaments=(rows||[]).map((row,index)=>({
     id:String(row.id),name:row.participant_name,slot:Number(row.slot_id),participantNo:index+1,
-    image:row.image_data,texture:row.texture_data||null,material:row.material||'classic',color:row.color||'#bd344b',
+    image:row.image_data,texture:textureCache.get(String(row.id))||null,material:row.material||'classic',color:row.color||'#bd344b',
     created:Date.parse(row.created_at)||Date.now(),surfaceImage:true
   }));
   updateUI();
+}
+async function loadSharedOrnaments(){
+  const seq=++loadSeq;
+  try{const rows=await fetchAllRows();if(seq!==loadSeq)return;applyRows(rows)}
+  catch(error){console.error('Supabase load error:',error);toast('Не удалось загрузить общую ёлку. Обнови страницу чуть позже.')}
 }
 const art=document.createElement('canvas');art.width=600;art.height=600;const actx=art.getContext('2d');actx.clearRect(0,0,600,600);
 const view=$('#ballView'),vctx=view.getContext('2d');
@@ -319,40 +335,93 @@ const TREE_POINTS=[
 ];
 const LAST_MINE_KEY='ukosha_last_mine_v1';
 let mineId=localStorage.getItem(LAST_MINE_KEY)||'';
-function makeSlots(){
- const overlay=$('#treeOverlay');if(!overlay)return;overlay.innerHTML='';
- const used=new Set();let arranged=[];
- const mine=ornaments.find(o=>o.id===mineId);
- if(mine){if(!Number.isInteger(mine.slot)||mine.slot<0||mine.slot>=TREE_POINTS.length){mine.slot=Math.floor(Math.random()*TREE_POINTS.length)}arranged.push({item:mine,slot:mine.slot,mine:true});used.add(mine.slot)}
- const others=ornaments.filter(o=>o!==mine);
- const free=TREE_POINTS.map((_,i)=>i).filter(i=>!used.has(i));
- for(const item of others){if(!free.length)break;const preferred=Number.isInteger(item.slot)?free.indexOf(item.slot):-1;const pick=preferred>=0?preferred:Math.floor(Math.random()*free.length);const slot=free.splice(pick,1)[0];used.add(slot);arranged.push({item,slot,mine:false})}
- occupiedTreeSlots=new Set(used);
- arranged.forEach(({item,slot,mine},idx)=>{const [x,y]=TREE_POINTS[slot];const el=document.createElement('span');el.className='slot occupied'+(mine?' mine':' community');el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--ball-color',item.color||'#bd344b');el.style.animationDelay=(mine?0:Math.min(idx*.12,1.2))+'s';el.title='Игрушка: '+item.name;const ball=document.createElement('span');ball.className='ornament-ball';if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Рисунок игрушки '+item.name;if(!item.surfaceImage)img.classList.add('legacy-orientation');ball.appendChild(img)}el.appendChild(ball);overlay.appendChild(el)});
- TREE_POINTS.forEach(([x,y],i)=>{if(used.has(i))return;const el=document.createElement('button');el.type='button';el.className='slot';el.dataset.slot=i;el.setAttribute('aria-label','Выбрать свободную веточку');el.style.left=x+'%';el.style.top=y+'%';el.textContent='+';if(selectedSlot===i)el.classList.add('selected');overlay.appendChild(el)});
+const SLOT_N=TREE_POINTS.length;
+function hashStr(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function normPos(v){const n=Number(v);return Number.isFinite(n)?((Math.trunc(n)%SLOT_N)+SLOT_N)%SLOT_N:-1}
+function posOf(o){const p=normPos(o.slot);return p>=0?p:hashStr(o.id)%SLOT_N}
+const sessionSeed=(Math.random()*4294967296)>>>0;
+function rngFrom(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function shuffled(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ALL_POS=TREE_POINTS.map((_,i)=>i);
+function freePositions(){const r=new Set(ornaments.map(posOf));return ALL_POS.filter(i=>!r.has(i))}
+// Если свободных мест нет (15-я, 16-я, 100-я игрушка), выбрать можно любое из 14 мест: новая игрушка займёт его, остальные места получат новую случайную выборку.
+function selectablePositions(){const f=freePositions();return new Set(f.length?f:ALL_POS)}
+// Выборка стабильна между обновлениями и пересчитывается только когда в коллекции появляется новая игрушка.
+let shuffleTick=0;
+function arrangeTree(){
+ const last=ornaments.length?ornaments[ornaments.length-1].id:'';
+ const rnd=rngFrom(sessionSeed^Math.imul(shuffleTick+1,40503)^Math.imul(ornaments.length,2654435761)^hashStr(last));
+ const mine=ornaments.find(o=>o.id===mineId);const arranged=[],used=new Set();
+ if(mine){const s=posOf(mine);arranged.push({item:mine,slot:s,mine:true});used.add(s)}
+ const pool=shuffled(ornaments.filter(o=>o!==mine),rnd).slice(0,SLOT_N-1),left=[];
+ for(const item of pool){const s=posOf(item);if(!used.has(s)){used.add(s);arranged.push({item,slot:s,mine:false})}else left.push(item)}
+ const free=shuffled(ALL_POS.filter(i=>!used.has(i)),rnd);
+ for(const item of left){const s=free.pop();if(s===undefined)break;used.add(s);arranged.push({item,slot:s,mine:false})}
+ return arranged;
 }
-function selectSlot(i){if(occupiedTreeSlots.has(i))return;selectedSlot=i;$$('#treeOverlay .slot').forEach(x=>x.classList.toggle('selected',Number(x.dataset.slot)===i));$('#selectedLabel').textContent='Твоя игрушка будет №'+(ornaments.length+1)+' на ёлке';$('#confirmPlace').disabled=false;sayFox('choosing')}
-$('#treeOverlay').addEventListener('click',e=>{const slot=e.target.closest('.slot');if(!slot)return;selectSlot(Number(slot.dataset.slot))});
-$('#toTree').onclick=()=>{close('#workshop');selectedSlot=null;$('#selectedLabel').textContent='Сначала выбери свободную веточку';$('#confirmPlace').disabled=true;open('#placement');document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('choosing')};
+function makeToyEl({item,slot,mine}){
+ const [x,y]=TREE_POINTS[slot];const el=document.createElement('span');el.className='slot occupied'+(mine?' mine':' community');el.dataset.slot=slot;el.style.left=x+'%';el.style.top=y+'%';el.style.setProperty('--ball-color',item.color||'#bd344b');el.title='Игрушка: '+item.name;
+ const ball=document.createElement('span');ball.className='ornament-ball';if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Рисунок игрушки '+item.name;if(!item.surfaceImage)img.classList.add('legacy-orientation');ball.appendChild(img)}el.appendChild(ball);return el}
+function makeFreeEl(i){
+ const [x,y]=TREE_POINTS[i];const el=document.createElement('button');el.type='button';el.className='slot';el.dataset.slot=i;el.setAttribute('aria-label','Выбрать свободную веточку');el.style.left=x+'%';el.style.top=y+'%';el.textContent='+';return el}
+// Плавная смена: неизменившиеся игрушки остаются на месте, ушедшие мягко гаснут, новые мягко появляются.
+function makeSlots(){
+ const overlay=$('#treeOverlay');if(!overlay)return;
+ const placing=$('#placement').classList.contains('open');
+ const arranged=arrangeTree(),free=freePositions(),selectable=selectablePositions(),shown=new Set(arranged.map(a=>a.slot));
+ occupiedTreeSlots=new Set(ALL_POS.filter(i=>!selectable.has(i)));
+ const replaceMode=placing&&!free.length,want=new Map(),have=new Map();
+ arranged.forEach(w=>want.set((w.mine?'m:':'o:')+w.slot+':'+w.item.id,w));
+ ALL_POS.filter(i=>!shown.has(i)).forEach(i=>want.set('f:'+i,{free:true,slot:i}));
+ [...overlay.children].forEach(el=>{
+  if(el.classList.contains('leaving'))return;
+  if(want.has(el.dataset.key))have.set(el.dataset.key,el);
+  else{el.style.animation='none';void el.offsetWidth;el.classList.add('leaving');setTimeout(()=>el.remove(),700)}
+ });
+ let n=0;
+ want.forEach((w,key)=>{
+  let el=have.get(key);
+  if(!el){el=w.free?makeFreeEl(w.slot):makeToyEl(w);el.dataset.key=key;el.style.animationDelay=(.3+Math.min(n++*.08,.6))+'s';overlay.appendChild(el)}
+  if(!w.free){el.classList.toggle('replaceable',replaceMode);el.style.cursor=replaceMode?'pointer':''}
+  el.classList.toggle('selected',selectedSlot===w.slot&&(w.free||replaceMode));
+ });
+}
+function selectSlot(i){if(!selectablePositions().has(i))return;selectedSlot=i;$$('#treeOverlay .slot').forEach(x=>x.classList.toggle('selected',Number(x.dataset.slot)===i&&(!x.classList.contains('occupied')||x.classList.contains('replaceable'))));$('#selectedLabel').textContent='Твоя игрушка будет №'+(ornaments.length+1)+' на ёлке';$('#confirmPlace').disabled=false;sayFox('choosing')}
+$('#treeOverlay').addEventListener('click',e=>{const slot=e.target.closest('.slot');if(!slot)return;if(slot.classList.contains('occupied')&&!slot.classList.contains('replaceable'))return;selectSlot(Number(slot.dataset.slot))});
+$('[data-close="placement"]').addEventListener('click',()=>setTimeout(makeSlots,0));
+$('#toTree').onclick=()=>{close('#workshop');selectedSlot=null;$('#selectedLabel').textContent='Сначала выбери свободную веточку';$('#confirmPlace').disabled=true;open('#placement');makeSlots();document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('choosing')};
+// Прозрачность рисунка обязательно сохраняется (WebP/PNG): JPEG заливал пустые места чёрным, из-за чего цвет шара терялся.
+function packTexture(){let u=art.toDataURL('image/webp',0.92);if(!u.startsWith('data:image/webp'))u=art.toDataURL('image/png');return u}
+let saving=false;
 $('#confirmPlace').onclick=async()=>{
+ if(saving)return;
  if(selectedSlot===null){toast('Сначала выбери свободную веточку.');return}
- if(occupiedTreeSlots.has(selectedSlot)){toast('Это место уже заняли. Выбери другое.');selectedSlot=null;$('#confirmPlace').disabled=true;$('#selectedLabel').textContent='Сначала выбери свободную веточку';return}
- const button=$('#confirmPlace');button.disabled=true;button.textContent='Сохраняем…';
+ const button=$('#confirmPlace');saving=true;button.disabled=true;button.textContent='Сохраняем…';
  try{
-  const data=view.toDataURL('image/jpeg',0.82);
-  const textureData=art.toDataURL('image/jpeg',0.84);
-  const {data:row,error}=await supabaseClient.from('ornaments').insert({
-    room_id:'main-tree',participant_name:userName,slot_id:selectedSlot,
+  const data=view.toDataURL('image/jpeg',0.82),textureData=packTexture();
+  let saved=null;
+  for(let attempt=0;attempt<8&&!saved;attempt++){
+   const slots=await fetchSlotRows();
+   const taken=new Set(slots.map(r=>normPos(r.slot_id))),freeNow=ALL_POS.filter(i=>!taken.has(i));
+   if(freeNow.length&&!freeNow.includes(selectedSlot)){
+    toast('Это место уже заняли. Выбери другое.');selectedSlot=null;$('#selectedLabel').textContent='Сначала выбери свободную веточку';button.disabled=true;
+    try{applyRows(await fetchAllRows())}catch(e){console.error(e)}return}
+   const usedIds=new Set(slots.map(r=>Number(r.slot_id)));let slotId=selectedSlot;while(usedIds.has(slotId))slotId+=SLOT_N;
+   const {data:row,error}=await supabaseClient.from('ornaments').insert({
+    room_id:'main-tree',participant_name:userName,slot_id:slotId,
     image_data:data,texture_data:textureData,material,color:ballColor
-  }).select('id,room_id,participant_name,slot_id,image_data,texture_data,material,color,created_at').single();
-  if(error)throw error;
-  mineId=String(row.id);localStorage.setItem(LAST_MINE_KEY,mineId);
-  await loadSharedOrnaments();
+   }).select('id,room_id,participant_name,slot_id,image_data,created_at').single();
+   if(!error){saved=row;break}
+   if(!(error.code==='23505'||/duplicate/i.test(error.message||'')))throw error;
+  }
+  if(!saved)throw new Error('slot is busy');
+  mineId=String(saved.id);localStorage.setItem(LAST_MINE_KEY,mineId);textureCache.set(mineId,textureData);
+  applyRows(await fetchAllRows());
   close('#placement');open('#success');sayFox('done');makeSlots();
  }catch(error){
   console.error('Supabase insert error:',error);
-  toast(error.message?.includes('duplicate')?'Это место уже заняли. Выбери другое.':'Не удалось сохранить игрушку. Проверь подключение и попробуй ещё раз.');
- }finally{button.disabled=selectedSlot===null;button.textContent='Подтвердить размещение'}
+  toast('Не удалось сохранить игрушку. Проверь подключение и попробуй ещё раз.');
+ }finally{saving=false;button.disabled=selectedSlot===null;button.textContent='Подтвердить размещение'}
 };
 $('#finish').onclick=()=>{close('#success');document.querySelector('.scene').scrollIntoView({behavior:'smooth',block:'center'});sayFox('done')};
 function updateUI(){$('#count').textContent=ornaments.length;const recent=ornaments.slice(-8).reverse();$('#participants').innerHTML=recent.length?recent.map(o=>`<span class="participant">✦ ${escapeHtml(o.name)}</span>`).join(''):'<span class="empty">Пока никто не добавил игрушку. Будь первым!</span>';makeSlots()}
@@ -360,10 +429,14 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 let galleryItems=[];
 $('#allBtn').onclick=()=>{const g=$('#galleryGrid');galleryItems=ornaments.slice().sort((a,b)=>b.created-a.created);g.innerHTML=galleryItems.length?galleryItems.map((o,i)=>`<button type="button" class="gallery-item" data-gallery-index="${i}" style="text-align:left;color:inherit;font:inherit"><span class="gallery-thumb" style="--ball-color:${escapeHtml(o.color||'#bd344b')}">${o.image?`<img class="${o.surfaceImage?'':'legacy-orientation'}" src="${o.image}" alt="">`:''}</span><span class="gallery-name"><small>Участник №${o.participantNo||i+1}</small><br>${escapeHtml(o.name)}</span></button>`).join(''):'<span class="empty">Ёлка пока ждёт первую игрушку.</span>';open('#gallery')};
 
+const texPix=new WeakMap();
+// Новые текстуры хранятся с альфа-каналом. Старые (JPEG) имеют чёрный фон на месте прозрачности: восстанавливаем прозрачность по яркости.
+function texturePixels(img){let p=texPix.get(img);if(p)return p;
+ const s=document.createElement('canvas');s.width=600;s.height=600;const sc=s.getContext('2d');sc.drawImage(img,0,0,600,600);p=sc.getImageData(0,0,600,600).data;
+ if(/^data:image\/jpe?g/i.test(img.src)){for(let i=0;i<p.length;i+=4)p[i+3]=Math.max(0,Math.min(255,(Math.max(p[i],p[i+1],p[i+2])-10)/26*255))}
+ texPix.set(img,p);return p}
 function paintTextureSphere(canvas,texture,colorValue,mat,angle){
- const c=canvas.getContext('2d'),size=320,out=c.createImageData(size,size),d=out.data;
- const source=document.createElement('canvas');source.width=600;source.height=600;
- const sc=source.getContext('2d');sc.drawImage(texture,0,0,600,600);const pixels=sc.getImageData(0,0,600,600).data;
+ const c=canvas.getContext('2d'),size=320,out=c.createImageData(size,size),d=out.data,pixels=texturePixels(texture);
  const hex=(colorValue||'#bd344b').replace('#','');const base=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)];
  const rot=((angle%360)+360)%360/360;
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -371,25 +444,27 @@ function paintTextureSphere(canvas,texture,colorValue,mat,angle){
   if(rr>1){d[k+3]=0;continue}
   const nz=Math.sqrt(1-rr),lon=(Math.atan2(nx,nz)/(Math.PI*2)+.5+rot+1)%1,lat=.5+Math.asin(-ny)/Math.PI;
   const sx=(lon*600)|0,sy=Math.max(0,Math.min(599,(lat*600)|0)),si=(sy*600+sx)*4,light=Math.max(.24,Math.min(1.22,.43+.57*nz+.10*(-nx)-.06*ny)),a=pixels[si+3]/255;
-  for(let ch=0;ch<3;ch++)d[k+ch]=Math.min(255,(base[ch]*light)*(1-a)+pixels[si+ch]*a);
-  const spec=Math.pow(Math.max(0,1-Math.hypot(nx+.34,ny+.38)*2.7),18)*.72;
-  d[k]=Math.min(255,d[k]+255*spec);d[k+1]=Math.min(255,d[k+1]+250*spec);d[k+2]=Math.min(255,d[k+2]+235*spec);d[k+3]=255;
+  const spec=Math.pow(Math.max(0,1-Math.hypot(nx+.34,ny+.38)*2.7),18)*.72,rim=Math.max(0,(Math.sqrt(rr)-.78)/.22)*.16,sp=[255*spec,250*spec,235*spec];
+  for(let ch=0;ch<3;ch++)d[k+ch]=Math.min(255,((base[ch]*light)*(1-a)+pixels[si+ch]*a)*(1-rim)+sp[ch]);
+  d[k+3]=255;
  }
  c.clearRect(0,0,size,size);c.putImageData(out,0,0);
+ c.save();c.beginPath();c.arc(size/2,size/2,size*.487,0,Math.PI*2);c.clip();
  if(mat==='glass'){c.fillStyle='rgba(190,225,255,.10)';c.fillRect(0,0,size,size);c.strokeStyle='#ffffff88';c.lineWidth=3;c.beginPath();c.arc(size/2,size/2,size*.46,0,Math.PI*2);c.stroke()}
  if(mat==='metal'){const g=c.createLinearGradient(20,0,300,300);g.addColorStop(0,'#fff9');g.addColorStop(.3,'#fff0');g.addColorStop(.7,'#fff7');g.addColorStop(1,'#07152f66');c.fillStyle=g;c.fillRect(0,0,size,size)}
  if(mat==='velvet'){const g=c.createRadialGradient(110,90,10,160,160,220);g.addColorStop(0,'#ffffff22');g.addColorStop(.5,'#00000000');g.addColorStop(1,'#00000077');c.fillStyle=g;c.fillRect(0,0,size,size)}
+ c.restore();
 }
-let detailAngle=0,detailTexture=null,detailColor='#bd344b',detailMaterial='classic',detailDrag=false,detailX=0;
-function openOrnamentDetail(o){
+let detailAngle=0,detailTexture=null,detailColor='#bd344b',detailMaterial='classic',detailDrag=false,detailX=0,detailToken=0;
+async function openOrnamentDetail(o){
+ const token=++detailToken;
  $('#detailName').textContent=(o.participantNo?'Участник №'+o.participantNo+' · ':'')+(o.name||'Участник');
- const canvas=$('#detailCanvas');detailAngle=0;detailColor=o.color||'#bd344b';detailMaterial=o.material||'classic';detailTexture=null;
- if(o.texture){
-  const im=new Image();im.onload=()=>{detailTexture=im;paintTextureSphere(canvas,im,detailColor,detailMaterial,detailAngle)};im.src=o.texture;
- }else if(o.image){
-  const im=new Image();im.onload=()=>{const c=canvas.getContext('2d');c.clearRect(0,0,320,320);c.drawImage(im,0,0,320,320)};im.src=o.image;
- }else{canvas.getContext('2d').clearRect(0,0,320,320)}
+ const canvas=$('#detailCanvas'),c0=canvas.getContext('2d');detailAngle=0;detailColor=o.color||'#bd344b';detailMaterial=o.material||'classic';detailTexture=null;c0.clearRect(0,0,320,320);
+ if(o.image){const im=new Image();im.onload=()=>{if(token===detailToken&&!detailTexture){c0.clearRect(0,0,320,320);c0.drawImage(im,0,0,320,320)}};im.src=o.image}
  open('#ornamentDetail');
+ let tex=o.texture||textureCache.get(o.id)||null;
+ if(!tex){try{const {data,error}=await supabaseClient.from('ornaments').select('texture_data').eq('id',o.id).single();if(!error&&data&&data.texture_data){tex=data.texture_data;textureCache.set(o.id,tex)}}catch(e){console.error('texture load error',e)}}
+ if(tex&&token===detailToken){o.texture=tex;const im=new Image();im.onload=()=>{if(token!==detailToken)return;detailTexture=im;paintTextureSphere(canvas,im,detailColor,detailMaterial,detailAngle)};im.src=tex}
 }
 const detailCanvas=$('#detailCanvas');
 detailCanvas.addEventListener('pointerdown',e=>{detailDrag=true;detailX=e.clientX;detailCanvas.setPointerCapture(e.pointerId)});
@@ -399,6 +474,8 @@ detailCanvas.addEventListener('pointercancel',()=>detailDrag=false);
 $('#galleryGrid').addEventListener('click',e=>{const item=e.target.closest('[data-gallery-index]');if(!item)return;const o=galleryItems[Number(item.dataset.galleryIndex)];if(!o)return;$('#detailName').textContent=o.name||'Участник';$('#detailBall').style.setProperty('--ball-color',o.color||'#bd344b');openOrnamentDetail(o)});
 
 updateUI();renderBall();loadSharedOrnaments();setInterval(()=>{if(document.visibilityState==='visible')loadSharedOrnaments()},15000);
+// Каждые 15 секунд на ёлке новая случайная выборка из 13 игрушек; пока человек выбирает место, выборка не меняется.
+setInterval(()=>{if(document.visibilityState==='visible'&&!$('#placement').classList.contains('open')){shuffleTick++;makeSlots()}},15000);
 </script>
 
 
